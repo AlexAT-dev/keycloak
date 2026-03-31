@@ -1,6 +1,6 @@
 # Postman JWT result:
 
-![alt text](lab2-postman.jpg)
+![alt text](lab2-postman-result.jpg)
 
 ---
 
