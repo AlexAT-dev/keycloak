@@ -9,6 +9,7 @@ package edu.pzks.opensource;
 @since 31.03.2026 - 18.05
 */
 
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -18,11 +19,13 @@ import org.springframework.web.bind.annotation.RestController;
 public class MyController {
 
     @GetMapping("/user")
+    @PreAuthorize("hasRole('client_user')")
     public String helloUser() {
-        return "<h1>hello user</h1>";
+        return " <h1>hello user<h1>";
     }
 
     @GetMapping("/admin")
+    @PreAuthorize("hasRole('client_admin')")
     public String helloAdmin() {
         return "hello admin";
     }
@@ -31,7 +34,5 @@ public class MyController {
     public String helloUnknown() {
         return "hello unknown";
     }
-
-
 
 }
