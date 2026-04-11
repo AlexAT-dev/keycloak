@@ -38,22 +38,22 @@
 
 Код мав проблему.
 Клас `KeycloakJwtAuthenticationConverter` створювався вручну через `new KeycloakJwtAuthenticationConverter()` у [SecurityConfig.java](../src/main/java/edu/pzks/opensource/SecurityConfig.java).
-Треба додати `@Component` щоб він був Spring-біном, що дозволяє інєкцію `@Value`
+Треба додати анотацію `@Component` щоб він був Spring-біном. Після цього інєкція буде працювати для `@Value`
 
 ### Фікс:
 
 У файлі [SecurityConfig.java](../src/main/java/edu/pzks/opensource/SecurityConfig.java):
-- Поле:
+- Додав поле:
 ```
   private final KeycloakJwtAuthenticationConverter jwtAuthenticationConverter;
 ```
 
-- Конструктор (для injection):
+- Додав конструктор (для injection):
 ```
   public SecurityConfig(KeycloakJwtAuthenticationConverter jwtAuthenticationConverter) {
   this.jwtAuthenticationConverter = jwtAuthenticationConverter;
   }
 ```
 
-- Змінено ``jwt.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter())``
-на ``jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)`` (замість створення нового бере з поля в яке записується після ін'єкції)
+- Змінено `jwt.jwtAuthenticationConverter(new KeycloakJwtAuthenticationConverter())`
+на `jwt.jwtAuthenticationConverter(jwtAuthenticationConverter)` (замість створення нового бере з поля в яке записується після ін'єкції)
