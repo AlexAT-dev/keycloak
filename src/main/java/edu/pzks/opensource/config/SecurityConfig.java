@@ -1,4 +1,4 @@
-package edu.pzks.opensource;
+package edu.pzks.opensource.config;
 
 
 /*
@@ -9,6 +9,7 @@ package edu.pzks.opensource;
 @since 10.04.2026 - 11.42
 */
 
+import edu.pzks.opensource.KeycloakJwtAuthenticationConverter;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.Customizer;
